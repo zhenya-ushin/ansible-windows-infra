@@ -1,0 +1,16 @@
+---
+- name: Quick WinRM connection test
+  hosts: windows_servers
+  gather_facts: false
+
+  tasks:
+    - name: Test WinRM connection
+      win_ping:
+      
+    - name: Get basic system info
+      win_command: hostname
+      register: hostname_result
+      
+    - name: Show Windows version
+      debug:
+        msg: "Successfully connected to {{ ansible_host }} - Hostname: {{ hostname_result.stdout }}"

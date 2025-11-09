@@ -34,5 +34,5 @@ Restart-Service WinRM
 winrm enumerate winrm/config/listener
 
 Write-Host "WinRM configuration completed successfully!"
-Write-Host "Test connection with: winrs -r:http://$(hostname):5985 -u:Administrator -p:ansible1 ipconfig"
+Write-Host "Test connection with: winrs -r:http://$(hostname):5985 -u:ansibleuser -p:TestPass123! ipconfig"
 Write-Host "Or from Ansible: ansible-playbook test-connection.yml"

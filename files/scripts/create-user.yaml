@@ -1,0 +1,23 @@
+---
+- name: Create usr
+  hosts: windows_servers
+  gather_facts: false
+
+  vars:
+    user_name: "jb"
+    user_pass: "K1ll_and_k1ll"
+    domain_name: "kingslanding.com"
+
+  tasks:
+    - name: create domain user
+      microsoft.ad.user:
+        name: "{{ user_name }}"
+        display_name: "Joffrey Baratheon"
+        password: "{{ user_pass }}"
+        password_never_expires: yes
+        state: present
+        upn: "{{user_name}}@{{ domain_name }}"
+
+    - name: show message
+      debug:
+        msg: "User '{{ user_name}}' in domain  '{{ domain_name }}' with password '{{ user_pass}}' created successfully"

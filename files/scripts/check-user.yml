@@ -1,0 +1,24 @@
+---
+- name: Check Windows user and connectivity
+  hosts: windows_servers
+  gather_facts: false
+
+  tasks:
+    - name: Test WinRM connection
+      win_ping:
+
+    - name: Get current user
+      win_command: whoami
+      register: whoami_result
+
+    - name: Show user info
+      debug:
+        var: whoami_result.stdout
+
+    - name: Get user details
+      win_command: net user rb
+      register: user_info
+      
+    - name: Show user details
+      debug:
+        var: user_info.stdout
